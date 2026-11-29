@@ -140,7 +140,7 @@ Components:
 
 - **HTTP router (axum)** - the connection-management API:
   `GET /v1/connections`, `GET /v1/connections/{id}/seq`,
-  `POST /v1/connections/{id}/seq-reset`, the admin/RFW surface
+  `POST /v1/connections/{id}/seq-reset`, the admin/SDUI surface
   (`/v1/admin/sessions` GET+POST stop, `/v1/admin/sessions/{id}/stop`,
   `/v1/admin/messages`, `GET /v1/admin/ui/{page}`), the `/ws` order-entry
   upgrade tier, the Sentin8:Cron proxy-back
@@ -468,10 +468,10 @@ the same decision.
 | `GET /v1/connections` | GET | `exchange8:connection:read` | connection query (audit journal) |
 | `GET /v1/connections/{id}/seq` | GET | `exchange8:connection:read` | sequence-state read |
 | `POST /v1/connections/{id}/seq-reset` | POST | `exchange8:connection:write` | admin reset (400 below 1; `exchange8_seq_too_low` error code vocabulary) + audit journal `Update` row |
-| `GET /v1/admin/connections` | GET | `exchange8:connection:read` | RFW data alias of list_connections |
-| `GET /v1/admin/sessions` · `POST /v1/admin/sessions/{id}/stop` (RFW data + stop action) | GET / POST | `exchange8:connection:read` / `write` | stop journals an audit `Update` row; the live-session registry delivers the logout |
+| `GET /v1/admin/connections` | GET | `exchange8:connection:read` | SDUI data alias of list_connections |
+| `GET /v1/admin/sessions` · `POST /v1/admin/sessions/{id}/stop` (SDUI data + stop action) | GET / POST | `exchange8:connection:read` / `write` | stop journals an audit `Update` row; the live-session registry delivers the logout |
 | `GET /v1/admin/messages` | GET | `exchange8:connection:read` | the resend-window store rows (`messages` page data) |
-| `GET /v1/admin/ui/{page}` | GET | the page's declared action (`sessions`/`messages` → `exchange8:connection:read`) | RFW page-definition JSON (Dash renders) |
+| `GET /v1/admin/ui/{page}` | GET | the page's declared action (`sessions`/`messages` → `exchange8:connection:read`) | SDUI page-definition JSON (Dash renders) |
 | `POST /v1/internal/schedules/run` | POST | `exchange8:gateway:fix-message:purge` (mirror admits `sentin8:cron:write`) | retention purge (audit journal `Execute` row) |
 | `POST /proxy/exchange8/v1/orders` (BFF) | POST | BFF-enforced `exchange8:gateway:orders:write` | domain validation via `RestOrderRequest::validate` |
 | `GET /v1/orders/{id}` (status echo shape) | GET | BFF-enforced `exchange8:gateway:orders:read` | FIX 39 status echo |
@@ -480,9 +480,9 @@ the same decision.
 Admin/other surfaces: `/v1/health` (health), the shared Shield policy
 admin mount (scope pair `exchange8:gateway:policy:read` /
 `exchange8:gateway:policy:write` under role `exchange8:gateway:admin`),
-and the registered RFW pages `sessions` / `messages`
+and the registered SDUI pages `sessions` / `messages`
 (`/v1/admin/ui/{page}`) whose definitions the service serves as JSON
-(data endpoints above; the RFW renderer is POST-only, so update-style
+(data endpoints above; the SDUI renderer is POST-only, so update-style
 actions are POST routes).
 
 Multi-party flow - client → gateway → ME → gateway → client execution

@@ -53,7 +53,7 @@ fn router() -> axum::Router {
             "/v1/connections/{id}/seq-reset",
             axum::routing::post(handlers::seq_reset),
         )
-        // Admin/RFW surface (page definitions + data endpoints + the stop
+        // Admin/SDUI surface (page definitions + data endpoints + the stop
         // action) + the cron proxy-back retention fire target.
         .route(
             "/v1/admin/sessions",
@@ -185,7 +185,7 @@ async fn unauthenticated_error_envelope_is_plain_text_401() {
     );
 }
 
-/// 5 - the RFW page definitions mount: bearer-less requests on every slug
+/// 5 - the SDUI page definitions mount: bearer-less requests on every slug
 /// (declared or not) hit the auth gate BEFORE the route/page resolution.
 #[tokio::test]
 async fn admin_ui_pages_are_mounted() {

@@ -51,7 +51,7 @@ fn extend_router(
     sentin8::shell::mount_policy_admin(
         // FIX/OUCH listeners are dedicated TLS acceptor tasks (design §4.1);
         // the HTTP router exposes connection management (list/seq
-        // state/reset/admin session stop, RLS-scoped), the admin/RFW data +
+        // state/reset/admin session stop, RLS-scoped), the admin/SDUI data +
         // page-definition endpoints, the WS upgrade tier, and health.
         app.route(
             "/v1/connections",
@@ -67,7 +67,7 @@ fn extend_router(
         )
         // WS order-entry upgrade (the /ws bidirectional tier; design §4).
         .route("/ws", axum::routing::get(runtime_wiring::ws_upgrade))
-        // ── Admin/RFW surface (registration admin_ui pages `sessions` +
+        // ── Admin/SDUI surface (registration admin_ui pages `sessions` +
         // `messages`; DESIGN.md §4 admin surface). Data endpoints alias the
         // same RLS-scoped handlers.
         .route(
@@ -86,7 +86,7 @@ fn extend_router(
             "/v1/admin/messages",
             axum::routing::get(handlers::list_fix_messages),
         )
-        // RFW page definitions (registration admin_ui: `sessions`,
+        // SDUI page definitions (registration admin_ui: `sessions`,
         // `messages`).
         .route(
             "/v1/admin/ui/{page}",

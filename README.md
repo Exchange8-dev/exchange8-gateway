@@ -114,7 +114,7 @@ Key responsibilities by module:
   request/response shapes.
 - `handlers.rs` - the RLS-scoped connection-management HTTP API
   (list sessions, read sequence state, admin sequence reset) and the
-  admin/RFW surface (page definitions `sessions`/`messages`, data
+  admin/SDUI surface (page definitions `sessions`/`messages`, data
   endpoints, the admin stop action, the Cron proxy-back purge target).
 - `events.rs` - the typed event envelopes (vocabulary constants + identity
   block + builders) and the audit-journal writers: every lifecycle/order

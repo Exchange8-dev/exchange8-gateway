@@ -41,7 +41,7 @@
 | Session state machine | Per-connection FIX lifecycle: logon → established → logout → terminated, recoverable across restarts |
 | Durable event publication | Session/order lifecycle events (logon accepted/rejected, disconnect, order routed/rejected) flow to the platform bus; every consumer downstream reacts from the event payload alone |
 | Resend-store retention | Scheduled purge of the message store outside the retention window - delegated to the platform scheduler with an idempotent, audited execution pass |
-| Admin RFW pages | The registered `sessions` / `messages` admin pages render inside the platform dashboard (page definitions + data endpoints served by the service) |
+| Admin SDUI pages | The registered `sessions` / `messages` admin pages render inside the platform dashboard (page definitions + data endpoints served by the service) |
 | Admin session stop | Operators stop a live session; the runtime delivers the logout and the disconnect semantics (including cancel-on-disconnect) follow naturally |
 
 ### What the service does NOT own (business boundary)
@@ -243,7 +243,7 @@ Inbound (consumed):
 - Report granularity for vendor sessions: whether beneficiaries should
   also receive reports (client-side drop logic may differ today).
 - Admin UX coverage for the registered messages page (message log viewer)
-  beyond the registered table columns - the RFW definitions ship the
+  beyond the registered table columns - the SDUI definitions ship the
   session/message tables; a frame-level message inspector is a renderer
   capability.
 - Whether sequence-reset administration should also be exposed as an

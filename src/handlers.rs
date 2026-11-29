@@ -264,15 +264,15 @@ pub async fn seq_reset(
 }
 
 // ------------------------------------------------------------------------
-// Admin/RFW surface (DESIGN.md §4 admin surface; registration declares the
-// pages `sessions` / `messages`). `GET /v1/admin/ui/{page}` serves the RFW
+// Admin/SDUI surface (DESIGN.md §4 admin surface; registration declares the
+// pages `sessions` / `messages`). `GET /v1/admin/ui/{page}` serves the SDUI
 // page-definition JSON (Sentin8:Dash renders it - services never ship UI
 // code); the `/v1/admin/*` data endpoints alias the same RLS-scoped
 // handlers. Admin session stop rides the runtime session registry
 // (DESIGN.md §4.5 admin logout).
 // ------------------------------------------------------------------------
 
-/// The RFW page definitions for this service's `admin_ui` pages - same
+/// The SDUI page definitions for this service's `admin_ui` pages - same
 /// definition shape the Dash renderer consumes (`admin_ui` module
 /// machinery to follow the refdata pattern; this module holds the pure
 /// definition data for gateway's own pages).
@@ -332,7 +332,7 @@ pub mod admin_pages {
         })
     }
 
-    /// Resolve a page slug to its RFW definition.
+    /// Resolve a page slug to its SDUI definition.
     pub fn page(slug: &str) -> Option<serde_json::Value> {
         match slug {
             "sessions" => Some(sessions()),
@@ -345,7 +345,7 @@ pub mod admin_pages {
     get,
     path = "/v1/admin/ui/{page}",
     responses(
-        (status = 200, description = "RFW page definition", body = AdminRfwPage),
+        (status = 200, description = "SDUI page definition", body = AdminSduiPage),
         (status = 401, description = "Not authenticated"),
         (status = 403, description = "Forbidden"),
     ),
@@ -353,13 +353,13 @@ pub mod admin_pages {
     tag = "exchange8-admin",
 )]
 
-/// `GET /v1/admin/ui/{page}` - the RFW page definition (Dash renders it;
+/// `GET /v1/admin/ui/{page}` - the SDUI page definition (Dash renders it;
 /// gated by the page's declared admin scope).
 pub async fn admin_ui_page(
     State(state): State<Arc<AppState>>,
     headers: axum::http::HeaderMap,
     Path(page): Path<String>,
-) -> Result<axum::Json<AdminRfwPage>, (StatusCode, String)> {
+) -> Result<axum::Json<AdminSduiPage>, (StatusCode, String)> {
     let a = sentin8::shell::verify_token(&state.config, &headers).await?;
     sentin8::shell::policy::require(
         &state.admin.policy,
@@ -369,7 +369,7 @@ pub async fn admin_ui_page(
     )
     .await?;
     admin_pages::page(&page)
-        .map(AdminRfwPage)
+        .map(AdminSduiPage)
         .map(axum::Json)
         .ok_or((StatusCode::NOT_FOUND, format!("no admin ui page '{page}'")))
 }
@@ -542,11 +542,11 @@ pub struct ScheduleRunResponse {
     pub purged: u64,
 }
 
-/// The RFW page-definition document (transparent renderer-contract JSON).
+/// The SDUI page-definition document (transparent renderer-contract JSON).
 #[derive(Debug, serde::Serialize, utoipa::ToSchema)]
 #[serde(transparent)]
-pub struct AdminRfwPage(
-    /// The RFW page-definition document.
+pub struct AdminSduiPage(
+    /// The SDUI page-definition document.
     pub serde_json::Value,
 );
 
@@ -767,4 +767,4 @@ mod scope_matrix {
         declared.sort_unstable();
         assert_eq!(all, declared, "scopes module and HANDLER_SCOPES diverged");
     }
-} // (removed dead type; scope matrix extended with the admin/RFW handlers)
+} // (removed dead type; scope matrix extended with the admin/SDUI handlers)
