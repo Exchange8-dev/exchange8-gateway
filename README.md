@@ -1,7 +1,6 @@
 # Exchange8:Gateway
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/services/gateway)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev)
 
@@ -39,7 +38,7 @@ Exchange8:SOR.
 
 ## 3. Architecture & High-Level Design
 
-Exchange8:Gateway is a Rust axum binary built on the shared `sentin8::shell`
+Exchange8:Gateway is an HTTP binary built on the shared `sentin8::shell`
 platform crate (Sentin8 Shell): service self-registration
 (`--print-registration`), the capped PostgreSQL pool, the health endpoint,
 and graceful drain are provided by the shell; the service adds its HTTP
@@ -242,7 +241,7 @@ no accept-invalid-TLS shortcuts (TLS terminates in-process via the
 `sentin8-tls` post-quantum library behind Sentin8:Proxy SNI routing).
 
 No `unsafe` blocks exist in this unit; the constant-time comparison is
-plain safe Rust (length check + XOR-accumulate fold).
+plain safe code (length check + XOR-accumulate fold).
 
 ## 7. Unresolved Questions / Future Designs
 
