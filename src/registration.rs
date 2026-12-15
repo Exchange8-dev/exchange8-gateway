@@ -240,7 +240,7 @@ pub fn print(section: Option<String>) -> anyhow::Result<()> {
             schedule_type: "fix-message-purge",
             cron_expression: "30 5 * * *",
             timezone: "UTC",
-            target_config: r#"{"internalPath": "/v1/internal/schedules/run", "scheduleType": "fix-message-purge"}"#,
+            target_config: r#"{"internalPath": "/v1/internal", "scheduleType": "fix-message-purge"}"#,
             max_retries: 3,
         }],
     };
