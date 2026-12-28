@@ -2638,7 +2638,7 @@
       },
       "SessionStopAck": {
         "type": "object",
-        "description": "Session-stop ack (OAPEC-9 typed body).",
+        "description": "Session-stop ack (typed body).",
         "required": [
           "id",
           "stopped"
